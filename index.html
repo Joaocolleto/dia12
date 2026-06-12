@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>Para a Maria 🐾</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@300;400;500&display=swap');
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+  background: #04041a;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 0 env(safe-area-inset-bottom, 60px);
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ── INTRO ── */
+.intro {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #04041a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(24px, 6vw, 40px) clamp(16px, 5vw, 28px);
+  gap: 0;
+}
+
+.intro-sky {
+  width: 100%;
+  max-width: 360px;
+  border-radius: 14px;
+  margin-bottom: clamp(16px, 5vw, 28px);
+  display: block;
+}
+
+.intro h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 6.5vw, 34px);
+  font-weight: 400;
+  color: #c8b8f8;
+  line-height: 1.4;
+}
+
+.intro h1 em {
+  font-style: italic;
+  color: #e8d8ff;
+}
+
+.intro p {
+  margin-top: clamp(10px, 3vw, 14px);
+  font-size: clamp(13px, 3.8vw, 16px);
+  color: #6858a0;
+  line-height: 1.85;
+  max-width: min(300px, 85vw);
+}
+
+.btn-walk {
+  margin-top: clamp(20px, 6vw, 32px);
+  padding: clamp(13px, 3.5vw, 16px) clamp(32px, 10vw, 48px);
+  background: #5a30b0;
+  color: #f0e8ff;
+  border: none;
+  border-radius: 100px;
+  font-size: clamp(14px, 4vw, 17px);
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  min-height: 48px;
+}
+
+/* ── WALK ── */
+.walk-screen { background: #04041a; }
+
+.street-wrap {
+  width: 100%;
+  overflow: hidden;
+  background: #04041a;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.street-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.walk-caption {
+  padding: clamp(10px, 3vw, 16px) clamp(12px, 4vw, 20px) 8px;
+  text-align: center;
+}
+
+.step-label {
+  font-size: clamp(10px, 2.8vw, 11px);
+  color: #5848a0;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+}
+
+.step-hint {
+  font-size: clamp(12px, 3.5vw, 14px);
+  color: #9080c0;
+  font-style: italic;
+}
+
+/* ── PARADA ── */
+.parada-wrap {
+  display: none;
+  background: #04041a;
+}
+
+.parada-wrap.open {
+  display: block;
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.parada-card {
+  margin: clamp(8px, 3vw, 14px);
+  border-radius: 18px;
+  border: 0.5px solid #3a2880;
+  background: #0d0830;
+  padding: clamp(20px, 5vw, 28px) clamp(14px, 4vw, 20px);
+  text-align: center;
+}
+
+.parada-icon {
+  font-size: clamp(34px, 9vw, 52px);
+  display: block;
+  margin-bottom: clamp(10px, 3vw, 14px);
+}
+
+.parada-date {
+  font-size: clamp(10px, 2.8vw, 11px);
+  color: #6858a0;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.parada-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(16px, 4.8vw, 22px);
+  color: #c8b8f8;
+  margin-bottom: clamp(10px, 3vw, 14px);
+}
+
+.parada-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(13px, 3.8vw, 15px);
+  color: #a098d8;
+  line-height: 1.9;
+}
+
+.btn-continuar {
+  margin-top: clamp(16px, 5vw, 24px);
+  padding: clamp(12px, 3.5vw, 14px) clamp(24px, 7vw, 36px);
+  background: #5a30b0;
+  color: #f0e8ff;
+  border: none;
+  border-radius: 100px;
+  font-size: clamp(13px, 3.8vw, 15px);
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  min-height: 48px;
+  width: 100%;
+  max-width: 280px;
+}
+
+/* ── FINAL ── */
+.final-screen {
+  background: #04041a;
+  padding: clamp(32px, 8vw, 48px) clamp(14px, 4vw, 20px) clamp(40px, 10vw, 60px);
+  text-align: center;
+}
+
+.final-sky {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: clamp(20px, 5vw, 28px);
+  display: block;
+}
+
+.final-screen h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 6vw, 30px);
+  color: #c8b8f8;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.final-screen h2 em {
+  font-style: italic;
+  color: #e8d8ff;
+}
+
+.final-letter {
+  margin: clamp(20px, 5vw, 28px) auto 0;
+  width: 100%;
+  border: 0.5px solid #3a2880;
+  border-radius: 16px;
+  padding: clamp(20px, 5vw, 28px) clamp(14px, 4vw, 20px);
+  text-align: left;
+  background: #0d0830;
+  position: relative;
+}
+
+.final-letter::before {
+  content: '\201C';
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(50px, 14vw, 70px);
+  color: #3a2880;
+  position: absolute;
+  top: 4px;
+  left: 14px;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.final-letter p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(13px, 3.8vw, 16px);
+  color: #a898d8;
+  line-height: 2;
+  padding-top: clamp(16px, 4vw, 20px);
+}
+
+.final-letter .ass {
+  margin-top: clamp(14px, 4vw, 20px);
+  font-size: clamp(12px, 3.3vw, 14px);
+  color: #8060d0;
+  text-align: right;
+  font-style: normal;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+}
+
+.emoji-row {
+  margin-top: clamp(20px, 5vw, 28px);
+  font-size: clamp(16px, 5vw, 24px);
+  letter-spacing: clamp(3px, 1.5vw, 6px);
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- INTRO -->
+<div class="screen active" id="s-intro">
+  <div class="intro">
+    <svg class="intro-sky" viewBox="0 0 360 130" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="isky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#020212"/>
+          <stop offset="70%" stop-color="#0d0830"/>
+          <stop offset="100%" stop-color="#1a1040"/>
+        </linearGradient>
+      </defs>
+      <rect width="360" height="130" fill="url(#isky)"/>
+      <circle cx="40" cy="18" r="2" fill="#fff" opacity="0.9"/>
+      <circle cx="100" cy="10" r="1.5" fill="#fff" opacity="0.8"/>
+      <circle cx="180" cy="22" r="2.5" fill="#fff" opacity="0.85"/>
+      <circle cx="250" cy="8" r="2" fill="#fff" opacity="0.75"/>
+      <circle cx="320" cy="18" r="2" fill="#fff" opacity="0.9"/>
+      <circle cx="80" cy="40" r="1.5" fill="#fff" opacity="0.6"/>
+      <circle cx="230" cy="32" r="1.5" fill="#fff" opacity="0.65"/>
+      <circle cx="300" cy="14" r="14" fill="#f8f0b0" opacity="0.95"/>
+      <rect x="0" y="110" width="360" height="20" fill="#0a0820"/>
+      <rect x="30" y="72" width="45" height="50" fill="#080618" rx="2"/>
+      <rect x="36" y="80" width="11" height="11" fill="#8060d0" opacity="0.5" rx="1"/>
+      <rect x="290" y="78" width="45" height="52" fill="#080618" rx="2"/>
+    </svg>
+    <h1>Para a <em>Maria</em>,<br>com todo o meu carinho</h1>
+    <p>Desde a sexta série, você sempre esteve lá. Aperta o botão e vamos caminhar pela nossa história.</p>
+    <button class="btn-walk" onclick="goTo('s-walk')">Vamos caminhar 🐾</button>
+  </div>
+</div>
+
+<!-- WALK -->
+<div class="screen" id="s-walk">
+  <div class="walk-screen">
+    <div class="street-wrap" id="street" onclick="advanceScene()">
+      <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#020212"/>
+            <stop offset="60%" stop-color="#0d0830"/>
+            <stop offset="100%" stop-color="#1a1040"/>
+          </linearGradient>
+        </defs>
+        <rect width="360" height="115" fill="url(#skg)"/>
+        <circle cx="35" cy="18" r="2" fill="#fff" opacity="0.85"/>
+        <circle cx="90" cy="10" r="1.5" fill="#fff" opacity="0.8"/>
+        <circle cx="150" cy="24" r="2" fill="#fff" opacity="0.9"/>
+        <circle cx="215" cy="12" r="1.5" fill="#fff" opacity="0.75"/>
+        <circle cx="270" cy="28" r="2" fill="#fff" opacity="0.8"/>
+        <circle cx="330" cy="14" r="2" fill="#fff" opacity="0.85"/>
+        <circle cx="65" cy="46" r="1.5" fill="#fff" opacity="0.6"/>
+        <circle cx="190" cy="42" r="1.5" fill="#fff" opacity="0.65"/>
+        <circle cx="300" cy="42" r="16" fill="#f8f0b0" opacity="0.95"/>
+        <circle cx="307" cy="38" r="12" fill="#0d0830" opacity="0.5"/>
+        <rect x="0" y="108" width="360" height="112" fill="#0a0820"/>
+        <rect x="0" y="105" width="360" height="7" fill="#12102a"/>
+        <line x1="0" y1="152" x2="360" y2="152" stroke="#1e1a40" stroke-width="1.5" stroke-dasharray="20,14"/>
+        <rect x="0" y="204" width="360" height="16" fill="#06040f"/>
+        <g id="scene-bg"></g>
+
+        <!-- GIRL DOG (Maria) -->
+        <g transform="translate(148, 82)">
+          <path d="M12,46 Q26,35 28,19 Q29,11 22,13" stroke="#e8c878" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="0" cy="40" rx="17" ry="20" fill="#e8c878"/>
+          <ellipse cx="0" cy="44" rx="10" ry="12" fill="#f8e8b0" opacity="0.85"/>
+          <ellipse cx="-12" cy="58" rx="7" ry="4" fill="#d8b868" transform="rotate(-20,-12,58)"/>
+          <ellipse cx="12" cy="58" rx="7" ry="4" fill="#d8b868" transform="rotate(20,12,58)"/>
+          <ellipse cx="18" cy="46" rx="6" ry="3.5" fill="#e8c878" transform="rotate(25,18,46)"/>
+          <ellipse cx="-15" cy="48" rx="6" ry="3.5" fill="#e8c878" transform="rotate(-20,-15,48)"/>
+          <ellipse cx="0" cy="21" rx="9" ry="6" fill="#e8c878"/>
+          <circle cx="0" cy="11" r="17" fill="#e8c878"/>
+          <ellipse cx="0" cy="16" rx="9" ry="6" fill="#f8e8b0"/>
+          <ellipse cx="-15" cy="11" rx="7" ry="12" fill="#d4a850" transform="rotate(-15,-15,11)"/>
+          <ellipse cx="15" cy="11" rx="7" ry="12" fill="#d4a850" transform="rotate(15,15,11)"/>
+          <path d="M-20,3 Q-16,8 -11,3 Q-16,-2 -20,3 Z" fill="#f04878"/>
+          <path d="M-11,3 Q-7,8 -2,3 Q-7,-2 -11,3 Z" fill="#f04878"/>
+          <circle cx="-11" cy="3" r="2.5" fill="#f870a0"/>
+          <circle cx="-6" cy="9" r="4.5" fill="#2a1808"/>
+          <circle cx="6" cy="9" r="4.5" fill="#2a1808"/>
+          <circle cx="-4.5" cy="7.5" r="1.5" fill="#fff"/>
+          <circle cx="7.5" cy="7.5" r="1.5" fill="#fff"/>
+          <ellipse cx="0" cy="14" rx="3.5" ry="2.5" fill="#3a1808"/>
+          <path d="M-3,17 Q0,21 3,17" stroke="#3a1808" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="0" cy="20" rx="2.5" ry="2" fill="#f06080" opacity="0.9"/>
+          <ellipse cx="-11" cy="15" rx="4" ry="2.5" fill="#f4a0b0" opacity="0.5"/>
+          <ellipse cx="11" cy="15" rx="4" ry="2.5" fill="#f4a0b0" opacity="0.5"/>
+          <path d="M-8,22 Q0,26 8,22" stroke="#f04878" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <circle cx="0" cy="25" r="2" fill="#f8a0c0"/>
+        </g>
+
+        <!-- BOY DOG (João) -->
+        <g transform="translate(212, 82)">
+          <path d="M-12,46 Q-28,34 -28,17 Q-28,9 -20,12" stroke="#8a5830" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="0" cy="40" rx="18" ry="22" fill="#a06838"/>
+          <ellipse cx="0" cy="45" rx="10" ry="13" fill="#c89060" opacity="0.8"/>
+          <ellipse cx="-13" cy="60" rx="8" ry="4.5" fill="#8a5830" transform="rotate(-18,-13,60)"/>
+          <ellipse cx="13" cy="60" rx="8" ry="4.5" fill="#8a5830" transform="rotate(18,13,60)"/>
+          <ellipse cx="-19" cy="46" rx="6" ry="3.5" fill="#a06838" transform="rotate(-25,-19,46)"/>
+          <ellipse cx="15" cy="50" rx="6" ry="3.5" fill="#a06838" transform="rotate(18,15,50)"/>
+          <ellipse cx="0" cy="19" rx="9" ry="7" fill="#a06838"/>
+          <circle cx="0" cy="10" r="19" fill="#a06838"/>
+          <ellipse cx="0" cy="16" rx="9" ry="7" fill="#c89060"/>
+          <ellipse cx="-17" cy="10" rx="8" ry="13" fill="#7a4820" transform="rotate(-12,-17,10)"/>
+          <ellipse cx="17" cy="10" rx="8" ry="13" fill="#7a4820" transform="rotate(12,17,10)"/>
+          <circle cx="-7" cy="6" r="5" fill="#1a0e04"/>
+          <circle cx="7" cy="6" r="5" fill="#1a0e04"/>
+          <circle cx="-5" cy="4.5" r="1.8" fill="#fff"/>
+          <circle cx="9" cy="4.5" r="1.8" fill="#fff"/>
+          <ellipse cx="0" cy="13" rx="4" ry="3" fill="#1a0e04"/>
+          <path d="M-3,16 Q0,20 3,16" stroke="#1a0e04" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="0" cy="19" rx="3" ry="2.5" fill="#f06080" opacity="0.85"/>
+          <ellipse cx="-12" cy="16" rx="4.5" ry="2.5" fill="#f09060" opacity="0.4"/>
+          <ellipse cx="12" cy="16" rx="4.5" ry="2.5" fill="#f09060" opacity="0.4"/>
+          <path d="M-9,22 Q0,27 9,22" stroke="#4060c0" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="0" cy="26" r="2" fill="#80a0f0"/>
+        </g>
+
+        <ellipse cx="168" cy="130" rx="6" ry="3.5" fill="#e8c878" transform="rotate(15,168,130)"/>
+        <ellipse cx="176" cy="130" rx="6" ry="3.5" fill="#a06838" transform="rotate(-15,176,130)"/>
+        <path d="M169,75 Q169,69 172,71 Q175,69 175,75 Q175,79 172,82 Q169,79 169,75 Z" fill="#f04878" opacity="0.9"/>
+        <ellipse cx="180" cy="180" rx="38" ry="5" fill="rgba(0,0,0,0.25)"/>
+      </svg>
+    </div>
+
+    <div class="walk-caption">
+      <div class="step-label" id="step-label">Parada 1 de 4</div>
+      <div class="step-hint" id="step-hint">Toque na cena para parar aqui...</div>
+    </div>
+
+    <div class="parada-wrap" id="parada-wrap">
+      <div class="parada-card">
+        <span class="parada-icon" id="p-icon"></span>
+        <div class="parada-date" id="p-date"></div>
+        <div class="parada-title" id="p-title"></div>
+        <div class="parada-text" id="p-text"></div>
+        <button class="btn-continuar" id="p-btn">Continuar caminhando →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div class="screen" id="s-final">
+  <div class="final-screen">
+    <svg class="final-sky" viewBox="0 0 360 90" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#020212"/>
+          <stop offset="100%" stop-color="#1a1040"/>
+        </linearGradient>
+      </defs>
+      <rect width="360" height="90" fill="url(#fsky)"/>
+      <circle cx="290" cy="28" r="12" fill="#f8f0b0" opacity="0.95"/>
+      <circle cx="40" cy="16" r="2" fill="#fff" opacity="0.8"/>
+      <circle cx="120" cy="8" r="1.5" fill="#fff" opacity="0.7"/>
+      <circle cx="200" cy="18" r="2" fill="#fff" opacity="0.75"/>
+      <line x1="0" y1="72" x2="360" y2="72" stroke="#12102a" stroke-width="2"/>
+      <rect x="30" y="45" width="45" height="45" fill="#06040f" rx="2"/>
+      <rect x="290" y="52" width="45" height="38" fill="#06040f" rx="2"/>
+      <rect x="37" y="53" width="11" height="11" fill="#8060d0" opacity="0.4" rx="1"/>
+    </svg>
+    <h2>Para você, <em>Maria</em> 🐾</h2>
+    <div class="final-letter">
+      <p>
+        Desde a sexta série, você foi uma das pessoas mais especiais da minha vida. Passamos tantos anos lado a lado, crescemos juntos, nos tornamos quem somos.
+        <br><br>
+        Lembro do primeiro dia que te vi na escola e de tudo que veio depois — cada conversa, cada risada, cada momento em que a gente estava lá um pro outro.
+        <br><br>
+        Você é especial demais pra mim, Maria. Sempre foi.
+      </p>
+      <div class="ass">Com muito carinho, João 🐾</div>
+    </div>
+    <div class="emoji-row">🐾 🌙 ⭐ 💜 🐾</div>
+  </div>
+</div>
+
+</div>
+<script>
+const paradas = [
+  { icon:'🏫', date:'Sexta série — o começo', title:'Quando tudo começou', text:'A gente se conheceu na escola e virou amigo sem nem perceber. Você era aquela pessoa que tornava o dia mais leve só de estar por perto. Desde então, nunca mais saiu da minha vida.' },
+  { icon:'🎓', date:'Anos de escola juntos', title:'Crescemos lado a lado', text:'Da sexta série até o último ano do colegial, a gente foi junto. Provas, recreios, histórias que só a gente sabe. Você faz parte de tudo que eu me tornei.' },
+  { icon:'🚌', date:'Aquele ônibus', title:'O primeiro beijo', text:'No ônibus, do jeito mais inesperado e mais perfeito possível. Um momento que mudou tudo entre a gente — e que eu nunca vou esquecer.' },
+  { icon:'🤗', date:'Os momentos que mais importam', title:'Quando você chora no meu peito', text:'Ter você nos meus braços quando o mundo aperta é um dos momentos mais bonitos que conheço. Não precisa de palavras. Só estar ali já diz tudo.' }
+];
+
+const bgs = [
+  `<rect x="20" y="14" width="42" height="90" fill="#06040f" rx="2"/>
+   <rect x="25" y="20" width="11" height="11" fill="#8060d0" opacity="0.45" rx="1"/>
+   <rect x="40" y="20" width="11" height="11" fill="#06040f" rx="1"/>
+   <rect x="298" y="18" width="48" height="85" fill="#06040f" rx="2"/>
+   <rect x="304" y="26" width="11" height="11" fill="#8060d0" opacity="0.35" rx="1"/>
+   <line x1="95" y1="108" x2="95" y2="40" stroke="#12102a" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="95" cy="37" r="6" fill="#06040f" stroke="#5040a0" stroke-width="1.5"/>
+   <line x1="245" y1="108" x2="245" y2="30" stroke="#12102a" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="245" cy="27" r="6" fill="#06040f" stroke="#5040a0" stroke-width="1.5"/>
+   <rect x="108" y="22" width="145" height="85" fill="#080618" rx="3"/>
+   <text x="180" y="44" text-anchor="middle" font-family="serif" font-size="11" fill="#3a2880">ESCOLA</text>
+   <rect x="116" y="50" width="26" height="26" fill="#0d0830" rx="1"/>
+   <rect x="148" y="50" width="26" height="26" fill="#0d0830" rx="1"/>
+   <rect x="180" y="50" width="26" height="26" fill="#8060d0" opacity="0.2" rx="1"/>
+   <rect x="212" y="50" width="26" height="26" fill="#0d0830" rx="1"/>`,
+
+  `<rect x="0" y="0" width="360" height="108" fill="#080618"/>
+   <rect x="40" y="16" width="280" height="92" fill="#0d0830" rx="3"/>
+   <text x="180" y="38" text-anchor="middle" font-family="serif" font-size="12" fill="#4a3890">COLÉGIO</text>
+   <line x1="40" y1="44" x2="320" y2="44" stroke="#1e1a40" stroke-width="1"/>
+   <rect x="52" y="50" width="22" height="22" fill="#06040f" rx="1"/>
+   <rect x="80" y="50" width="22" height="22" fill="#06040f" rx="1"/>
+   <rect x="108" y="50" width="22" height="22" fill="#8060d0" opacity="0.2" rx="1"/>
+   <rect x="136" y="50" width="22" height="22" fill="#06040f" rx="1"/>
+   <rect x="164" y="50" width="22" height="22" fill="#06040f" rx="1"/>
+   <rect x="192" y="50" width="22" height="22" fill="#8060d0" opacity="0.15" rx="1"/>
+   <rect x="220" y="50" width="22" height="22" fill="#06040f" rx="1"/>
+   <line x1="30" y1="108" x2="30" y2="22" stroke="#12102a" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="30" cy="19" r="5" fill="#06040f" stroke="#5040a0" stroke-width="1.5"/>
+   <line x1="328" y1="108" x2="328" y2="28" stroke="#12102a" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="328" cy="25" r="5" fill="#06040f" stroke="#5040a0" stroke-width="1.5"/>`,
+
+  `<rect x="0" y="0" width="360" height="108" fill="#060414"/>
+   <rect x="20" y="35" width="320" height="73" fill="#0a0820" rx="4"/>
+   <rect x="20" y="35" width="320" height="14" fill="#12102a" rx="4"/>
+   <rect x="30" y="55" width="30" height="24" fill="#06040f" rx="1"/>
+   <rect x="66" y="55" width="30" height="24" fill="#06040f" rx="1"/>
+   <rect x="102" y="55" width="30" height="24" fill="#06040f" rx="1"/>
+   <rect x="138" y="55" width="30" height="24" fill="#8060d0" opacity="0.18" rx="1"/>
+   <rect x="174" y="55" width="30" height="24" fill="#06040f" rx="1"/>
+   <rect x="210" y="55" width="30" height="24" fill="#06040f" rx="1"/>
+   <rect x="246" y="55" width="30" height="24" fill="#06040f" rx="1"/>
+   <text x="180" y="48" text-anchor="middle" font-family="serif" font-size="10" fill="#3a2880">Linha 42</text>`,
+
+  `<rect x="0" y="0" width="360" height="108" fill="#06040f"/>
+   <circle cx="180" cy="54" r="42" fill="#0d0830" opacity="0.8"/>
+   <circle cx="180" cy="54" r="30" fill="#12102a" opacity="0.6"/>
+   <circle cx="180" cy="54" r="7" fill="#8060d0" opacity="0.4"/>
+   <circle cx="40" cy="18" r="2" fill="#fff" opacity="0.8"/>
+   <circle cx="320" cy="14" r="2" fill="#fff" opacity="0.8"/>
+   <circle cx="100" cy="32" r="1.5" fill="#fff" opacity="0.6"/>
+   <circle cx="265" cy="28" r="1.5" fill="#fff" opacity="0.6"/>`
+];
+
+let step = 0;
+
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 's-walk') renderScene(0);
+}
+
+function renderScene(i) {
+  document.getElementById('scene-bg').innerHTML = bgs[i];
+  const labels = ['Parada 1 de 4','Parada 2 de 4','Parada 3 de 4','Parada 4 de 4'];
+  document.getElementById('step-label').textContent = labels[i];
+  document.getElementById('step-hint').textContent = 'Toque na cena para parar aqui...';
+}
+
+function advanceScene() {
+  const wrap = document.getElementById('parada-wrap');
+  if (wrap.classList.contains('open')) return;
+  const p = paradas[step];
+  document.getElementById('p-icon').textContent = p.icon;
+  document.getElementById('p-date').textContent = p.date;
+  document.getElementById('p-title').textContent = p.title;
+  document.getElementById('p-text').textContent = p.text;
+  const btn = document.getElementById('p-btn');
+  if (step === 3) {
+    btn.textContent = 'Ver a mensagem final 💜';
+    btn.onclick = showFinal;
+  } else {
+    btn.textContent = 'Continuar caminhando →';
+    btn.onclick = nextStep;
+  }
+  wrap.classList.add('open');
+  setTimeout(() => wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+  document.getElementById('step-hint').textContent = p.title;
+}
+
+function nextStep() {
+  document.getElementById('parada-wrap').classList.remove('open');
+  step++;
+  if (step < bgs.length) {
+    renderScene(step);
+    setTimeout(() => document.getElementById('street').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+}
+
+function showFinal() { goTo('s-final'); }
+</script>
+</body>
+</html>
